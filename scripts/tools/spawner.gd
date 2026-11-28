@@ -134,6 +134,9 @@ func _process(_delta: float) -> void:
 func advance_wave() -> void:
 	if is_final_wave or is_wave_advanced:
 		return
+		
+	elif remaining_enemies.is_empty():
+		Signals.wave_finished.emit()
 	
 	@warning_ignore("narrowing_conversion")
 	current_wave.wave_value *= wave_advance_bonus

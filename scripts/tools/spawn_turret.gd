@@ -67,7 +67,6 @@ func spawn():
 			pass
 			
 		else:
-			print("place")
 			var turret = towers.data[active_turret][Towers.DataType.SCENE].instantiate()
 			turret.position = ground_finder.get_collision_point()
 			owner.add_child(turret)
