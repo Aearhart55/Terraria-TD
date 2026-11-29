@@ -4,6 +4,7 @@ extends Node
 # interactions
 signal interaction_area_entered(Area2D)
 signal player_interact
+signal player_attack(float)
 
 # wave states
 signal wave_finished

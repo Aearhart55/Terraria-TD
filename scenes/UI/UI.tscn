@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bb7fugtbpyd3l" path="res://scripts/classes/scene_switch_button.gd" id="8_e6oqk"]
 [ext_resource type="Texture2D" uid="uid://c3xbpjlmqv7a4" path="res://assets/GUI_Pack/Icons/Status_icons_16x16.png" id="8_ob0dx"]
 [ext_resource type="Script" uid="uid://fjv700keo5dj" path="res://scripts/classes/touch_button.gd" id="8_u6q2i"]
+[ext_resource type="Texture2D" uid="uid://c0di2v1i8s3e7" path="res://assets/GUI_Pack/Containers/Frames_DarkBG_32x32export.png" id="13_alvv5"]
+[ext_resource type="Script" uid="uid://bwjewur4paucl" path="res://scripts/classes/input_button.gd" id="14_0odk7"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2ttv2"]
 load_path = "res://.godot/imported/Square_Buttons_16x16px.png-c705aff990883073c650b23ccf94c8fa.ctex"
@@ -171,6 +173,38 @@ region = Rect2(0, 146, 7, 14)
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6oqk"]
 atlas = ExtResource("8_81vvl")
 region = Rect2(16, 146, 7, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5wdm"]
+atlas = ExtResource("13_alvv5")
+region = Rect2(7, 135, 18, 18)
+
+[sub_resource type="GDScript" id="GDScript_gpswu"]
+resource_name = "attack_cooldown"
+script/source = "extends TextureProgressBar
+
+var cooldown_timer : Timer = Timer.new()
+
+func _ready() -> void:
+	Signals.player_attack.connect(_cooldown)
+	cooldown_timer.one_shot = true
+	add_child(cooldown_timer)
+
+func _cooldown(time: float) -> void:
+	max_value = time
+	cooldown_timer.wait_time = time
+	cooldown_timer.start()
+
+func _process(_delta: float) -> void:
+	value = cooldown_timer.time_left
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrqhp"]
+atlas = SubResource("CompressedTexture2D_jfcp0")
+region = Rect2(32, 36, 8, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppsko"]
+atlas = ExtResource("8_81vvl")
+region = Rect2(48, 36, 8, 12)
 
 [sub_resource type="GDScript" id="GDScript_0odk7"]
 resource_name = "money_label"
@@ -728,6 +762,76 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("AtlasTexture_e6oqk")
+stretch_mode = 5
+
+[node name="Attack" type="Button" parent="." unique_id=729934409 node_paths=PackedStringArray("press_texture", "release_texture")]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 141.0
+offset_right = 257.0
+offset_bottom = 167.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jed6l")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_40ve4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8txej")
+script = ExtResource("14_0odk7")
+press_texture = NodePath("On")
+release_texture = NodePath("Off")
+action_name = &"attack"
+metadata/_custom_type_script = "uid://bwjewur4paucl"
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Attack" unique_id=528337607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+step = 0.01
+value = 100.0
+fill_mode = 4
+nine_patch_stretch = true
+stretch_margin_left = 1
+stretch_margin_top = 1
+stretch_margin_right = 1
+stretch_margin_bottom = 1
+texture_progress = SubResource("AtlasTexture_y5wdm")
+script = SubResource("GDScript_gpswu")
+
+[node name="On" type="TextureRect" parent="Attack" unique_id=115185124]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_mrqhp")
+stretch_mode = 5
+
+[node name="Off" type="TextureRect" parent="Attack" unique_id=216559487]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -7.0
+offset_right = 8.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_ppsko")
 stretch_mode = 5
 
 [node name="Money" type="Label" parent="." unique_id=1560973851]

@@ -18,7 +18,7 @@ func _on_pressed() -> void:
 	Input.parse_input_event(input_action_press)
 	press_texture.visible = true
 	release_texture.visible = false
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.2).timeout
 	Input.parse_input_event(input_action_release)
 	press_texture.visible = false
 	release_texture.visible = true

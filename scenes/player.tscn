@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://6t4ntqe1w1w" path="res://assets/fox/fox_run.png" id="8_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://b77qidesq3lqu" path="res://assets/fox/fox_free.png" id="10_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="12_3v2ag"]
+[ext_resource type="Resource" uid="uid://qr5sph1ee2lr" path="res://data/fireball.tres" id="13_jej6c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("4_qlg0r")
@@ -422,7 +423,34 @@ animations = [{
 "speed": 14.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1634747837 node_paths=PackedStringArray("health_bar", "base_sprite", "fox_sprite", "passive_heal_timer", "heal_anim") groups=["ally", "player"]]
+[sub_resource type="GDScript" id="GDScript_jed6l"]
+resource_name = "player_attack"
+script/source = "extends Timer
+
+@export var spell : PlayerAttack
+
+var can_attack : bool = true
+var is_flipped : bool
+
+func _ready() -> void:
+	wait_time = spell.cooldown
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed(\"attack\"):
+		if can_attack and is_stopped():
+			Signals.player_attack.emit(spell.cooldown)
+			attack()
+			start()
+
+func attack() -> void:
+	var new_shot : Bullet = spell.spell.instantiate()
+	new_shot.position = get_parent().global_position
+	if is_flipped:
+		new_shot.scale *= -1
+	get_tree().current_scene.add_child(new_shot)
+"
+
+[node name="Player" type="CharacterBody2D" unique_id=1634747837 node_paths=PackedStringArray("health_bar", "base_sprite", "fox_sprite", "passive_heal_timer", "heal_anim", "attack_component") groups=["ally", "player"]]
 collision_layer = 4
 script = ExtResource("1_qhqgy")
 max_health = 10.0
@@ -433,6 +461,7 @@ base_sprite = NodePath("AnimatedSprite2D")
 fox_sprite = NodePath("free fox")
 passive_heal_timer = NodePath("PassiveHealTimer")
 heal_anim = NodePath("heal")
+attack_component = NodePath("AttackTimer")
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1974559983]
 z_index = 2
@@ -486,3 +515,8 @@ position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_3v2ag")
 frame = 12
 frame_progress = 1.0
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=2145072310]
+one_shot = true
+script = SubResource("GDScript_jed6l")
+spell = ExtResource("13_jej6c")

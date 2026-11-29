@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerAttack" format=3 uid="uid://qr5sph1ee2lr"]
+
+[ext_resource type="Script" uid="uid://dwcv8tk8tkh3h" path="res://scripts/resources/player_attack.gd" id="1_01i5l"]
+[ext_resource type="PackedScene" uid="uid://biuhr7nvbhi2q" path="res://scenes/PlayerAttacks/fireball.tscn" id="2_makgm"]
+
+[resource]
+script = ExtResource("1_01i5l")
+spell = ExtResource("2_makgm")
+cooldown = 2.0
+metadata/_custom_type_script = "uid://dwcv8tk8tkh3h"

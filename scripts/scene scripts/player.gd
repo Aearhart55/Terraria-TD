@@ -13,6 +13,7 @@ const JUMP_VELOCITY : float = -300.0
 @export var fox_sprite : AnimatedSprite2D
 @export var passive_heal_timer : Timer
 @export var heal_anim : AnimatedSprite2D
+@export var attack_component : Timer
 
 # Debug
 var immune : bool = Settings.player_immunity
@@ -97,6 +98,7 @@ func _physics_process(delta: float) -> void:
 			fox_sprite.self_modulate.a = 1
 			health = max_health
 			dead = false
+			attack_component.can_attack = true
 		
 		# Stops movement input
 		return
@@ -120,8 +122,10 @@ func _physics_process(delta: float) -> void:
 		
 		if direction > 0:
 			base_sprite.flip_h = false
+			attack_component.is_flipped = false
 		elif direction < 0:
 			base_sprite.flip_h = true
+			attack_component.is_flipped = true
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -129,6 +133,7 @@ func _physics_process(delta: float) -> void:
 			base_sprite.play("idle")
 	
 	move_and_slide()
+	
 
 func take_damage(dmg : float) -> void:
 	# immunity conditions to skip
@@ -147,6 +152,7 @@ func death() -> void:
 	base_sprite.play("death")
 	# disable input and damage
 	dead = true
+	attack_component.can_attack = false
 	
 	fox_fade_rate = .00
 	# summon fox once anim finishes

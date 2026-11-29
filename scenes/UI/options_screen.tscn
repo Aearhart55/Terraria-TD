@@ -37,6 +37,17 @@ func _on_toggled(_toggled_on: bool) -> void:
 	Settings.towers_preview_placement = button_pressed
 "
 
+[sub_resource type="GDScript" id="GDScript_7jxrr"]
+resource_name = "show_remaining_enemies"
+script/source = "extends CheckBox
+
+func _enter_tree() -> void:
+	button_pressed = Settings.show_remaining_enemies
+
+func _on_toggled(_toggled_on: bool) -> void:
+	Settings.show_remaining_enemies = button_pressed
+"
+
 [sub_resource type="GDScript" id="GDScript_livli"]
 resource_name = "debug options"
 script/source = "extends CheckButton
@@ -246,6 +257,17 @@ theme_override_icons/checked_disabled = SubResource("AtlasTexture_dl30m")
 text = "Preview Tower Placement"
 script = SubResource("GDScript_dl30m")
 
+[node name="ShowRemainingEnemies" type="CheckBox" parent="MarginContainer/ScrollContainer/Options" unique_id=115136575]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("7_5aq8b")
+theme_override_icons/checked = SubResource("AtlasTexture_jed6l")
+theme_override_icons/unchecked = SubResource("AtlasTexture_damrv")
+theme_override_icons/checked_disabled = SubResource("AtlasTexture_dl30m")
+text = "Show Remaining Enemies"
+script = SubResource("GDScript_7jxrr")
+
 [node name="ShowDebug" type="CheckButton" parent="MarginContainer/ScrollContainer/Options" unique_id=449395565]
 layout_mode = 2
 mouse_filter = 1
@@ -352,6 +374,7 @@ scene_name = "start"
 metadata/_custom_type_script = "uid://bb7fugtbpyd3l"
 
 [connection signal="toggled" from="MarginContainer/ScrollContainer/Options/PreviewPlacement" to="MarginContainer/ScrollContainer/Options/PreviewPlacement" method="_on_toggled"]
+[connection signal="toggled" from="MarginContainer/ScrollContainer/Options/ShowRemainingEnemies" to="MarginContainer/ScrollContainer/Options/ShowRemainingEnemies" method="_on_toggled"]
 [connection signal="toggled" from="MarginContainer/ScrollContainer/Options/ShowDebug" to="MarginContainer/ScrollContainer/Options/ShowDebug" method="_on_toggled"]
 [connection signal="toggled" from="MarginContainer/ScrollContainer/Options/PlayerImmunity" to="MarginContainer/ScrollContainer/Options/PlayerImmunity" method="_on_toggled"]
 [connection signal="toggled" from="MarginContainer/ScrollContainer/Options/PlayerInfiniteJump" to="MarginContainer/ScrollContainer/Options/PlayerInfiniteJump" method="_on_toggled"]
