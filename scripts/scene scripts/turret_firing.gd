@@ -28,7 +28,7 @@ var change_state_bool : bool = false
 func _ready() -> void:
 	cooldown = tower.cooldown
 	damage = tower.damage
-	speed = tower.damage
+	speed = tower.speed
 	status = tower.status
 	life_span = tower.bullet_life_span
 	if get_tree().current_scene.hub == null:

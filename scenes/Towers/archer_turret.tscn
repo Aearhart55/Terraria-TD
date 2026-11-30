@@ -21,6 +21,8 @@ offset = Vector2(0, -12)
 script = ExtResource("2_7mno6")
 cooldown = 0.75
 damage = 2.0
+speed = 300.0
+bullet_life_span = 5.0
 
 [node name="bullet_orgin" type="Marker2D" parent="." unique_id=1955310327]
 position = Vector2(0, -20)

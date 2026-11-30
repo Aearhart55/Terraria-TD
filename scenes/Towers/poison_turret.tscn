@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://mff3pak1iokh" path="res://assets/Itch Towers/Towers/Combat Towers/spr_tower_poison_wizard.png" id="1_fjpny"]
 [ext_resource type="Script" uid="uid://c0o7n6fv48v3l" path="res://scripts/classes/state_machine.gd" id="2_8rhv7"]
+[ext_resource type="Script" uid="uid://cu8gv1vidv6g0" path="res://scripts/classes/tower.gd" id="2_fjpny"]
 [ext_resource type="Script" uid="uid://bl8ek7e62ge17" path="res://scripts/scene scripts/turret_firing.gd" id="3_sclud"]
 [ext_resource type="PackedScene" uid="uid://cy1jy62aai5d2" path="res://scenes/Status/poison_status.tscn" id="4_4gxva"]
 [ext_resource type="PackedScene" uid="uid://ccx5w1g0dtwxa" path="res://scenes/Towers/poison_bullet.tscn" id="5_n0gpv"]
@@ -17,6 +18,12 @@ size = Vector2(14, 15)
 z_index = -1
 texture = ExtResource("1_fjpny")
 offset = Vector2(0, -13)
+script = ExtResource("2_fjpny")
+cooldown = 1.0
+damage = 2.0
+speed = 300.0
+status = Array[PackedScene]([ExtResource("4_4gxva")])
+bullet_life_span = 5.0
 
 [node name="bullet_orgin" type="Marker2D" parent="." unique_id=1955310327]
 position = Vector2(0, -20)
@@ -26,16 +33,13 @@ script = ExtResource("2_8rhv7")
 initial_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://c0o7n6fv48v3l"
 
-[node name="Firing" type="Node" parent="StateMachine" unique_id=259666605 node_paths=PackedStringArray("attack_area", "idle_state", "bullet_orgin", "cooldown_timer", "turret")]
+[node name="Firing" type="Node" parent="StateMachine" unique_id=259666605 node_paths=PackedStringArray("attack_area", "idle_state", "bullet_orgin", "cooldown_timer", "tower")]
 script = ExtResource("3_sclud")
-cooldown = 1.0
-speed = 200.0
-status = Array[PackedScene]([ExtResource("4_4gxva")])
 attack_area = NodePath("../../Attack Range")
 idle_state = NodePath("../Idle")
 bullet_orgin = NodePath("../../bullet_orgin")
 cooldown_timer = NodePath("Timer")
-turret = NodePath("../..")
+tower = NodePath("../..")
 projectile = ExtResource("5_n0gpv")
 metadata/_custom_type_script = "uid://bdn87p4ijh16i"
 
