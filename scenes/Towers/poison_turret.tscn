@@ -20,8 +20,8 @@ texture = ExtResource("1_fjpny")
 offset = Vector2(0, -13)
 script = ExtResource("2_fjpny")
 cooldown = 1.0
-damage = 2.0
-speed = 300.0
+damage = 1.0
+speed = 200.0
 status = Array[PackedScene]([ExtResource("4_4gxva")])
 bullet_life_span = 5.0
 
