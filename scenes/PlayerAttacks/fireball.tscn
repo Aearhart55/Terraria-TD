@@ -116,6 +116,6 @@ position = Vector2(-5, 0)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_jed6l")
 autoplay = "default"
-frame_progress = 0.75482875
+frame_progress = 0.06532513
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
