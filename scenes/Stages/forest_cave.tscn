@@ -280,11 +280,9 @@ mouse_filter = 2
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=976605167]
 layer = 2
 
-[node name="UI" parent="UILayer" unique_id=1254920276 node_paths=PackedStringArray("tower_placer") instance=ExtResource("15_esr5i")]
-tower_placer = NodePath("../../TowerPlacer")
+[node name="UI" parent="UILayer" unique_id=1254920276 instance=ExtResource("15_esr5i")]
 
-[node name="TowerPlacer" type="Node2D" parent="." unique_id=711084640 node_paths=PackedStringArray("UI_node", "touch_sprite", "place_sprite")]
+[node name="TowerPlacer" type="Node2D" parent="." unique_id=711084640 node_paths=PackedStringArray("touch_sprite", "place_sprite")]
 script = ExtResource("16_cstdb")
-UI_node = NodePath("../UILayer/UI")
 touch_sprite = NodePath("../touch")
 place_sprite = NodePath("../place")

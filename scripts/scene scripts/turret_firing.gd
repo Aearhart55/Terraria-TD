@@ -1,22 +1,23 @@
 extends State
 
-@export_category("Bullet Traits")
-@export var cooldown: float
-@export var damage : float = 1.0
-@export var speed:= 300.0
-@export var status : Array[PackedScene] = []
-@export var life_span := 5.0
+
 
 @export_group("Setup Nodes")
 @export var attack_area: Area2D
 @export var idle_state: State
 @export var bullet_orgin: Marker2D
 @export var cooldown_timer: Timer
-@export var turret : Node2D
+@export var tower : Tower
 
 @export var projectile : PackedScene
 
 @onready var projectile_scene : Resource = load(projectile.resource_path)
+
+var cooldown: float
+var damage : float
+var speed : float
+var status : Array[PackedScene]
+var life_span : float
 
 var hub : StaticBody2D
 
@@ -25,6 +26,11 @@ var target: Node2D
 var change_state_bool : bool = false
 
 func _ready() -> void:
+	cooldown = tower.cooldown
+	damage = tower.damage
+	speed = tower.damage
+	status = tower.status
+	life_span = tower.bullet_life_span
 	if get_tree().current_scene.hub == null:
 		await get_tree().current_scene.hub_changed
 	hub = get_tree().current_scene.hub
@@ -47,8 +53,7 @@ func physics_update(_delta: float) -> void:
 		change_state.emit(idle_state)
 	
 	if off_cooldown:
-		pick_target()
-		if target:
+		if pick_target():
 			var new_bullet : Bullet = projectile_scene.instantiate()
 			new_bullet.position = bullet_orgin.global_position
 			new_bullet.look_at(target.position)
@@ -60,16 +65,12 @@ func physics_update(_delta: float) -> void:
 		off_cooldown = false
 		cooldown_timer.start()
 
-func pick_target() -> void:
-	var target_distance : float
+func pick_target() -> Node2D:
+	var target_distance : float = -1
 	target = null
 	for enemy in attack_area.get_overlapping_bodies():
 		if enemy.is_in_group("enemy"):
-			if not target_distance:
-				target = enemy
-				target_distance = bullet_orgin.position.distance_to(target.position)
-			
-			elif hub.global_position.distance_to(enemy.global_position) < target_distance:
+			if hub.global_position.distance_to(enemy.global_position) < target_distance or target_distance == -1:
 				target = enemy
 				target_distance = hub.global_position.distance_to(target.global_position)
-		
+	return target

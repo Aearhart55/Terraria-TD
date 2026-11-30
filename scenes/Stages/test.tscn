@@ -20,7 +20,7 @@
 [sub_resource type="Resource" id="Resource_1yg6i"]
 script = ExtResource("12_rix46")
 wave_type = 1
-enemy_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+enemy_list = Array[int]([0])
 metadata/_custom_type_script = "uid://ceyisnjb5psej"
 
 [sub_resource type="Resource" id="Resource_ifgo2"]
@@ -169,12 +169,9 @@ mouse_filter = 2
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=976605167]
 layer = 2
 
-[node name="UI" parent="UILayer" unique_id=1254920276 node_paths=PackedStringArray("tower_placer") instance=ExtResource("15_0qdlq")]
-current_turrets = Array[int]([1, 0, 3, 2])
-tower_placer = NodePath("../../TowerPlacer")
+[node name="UI" parent="UILayer" unique_id=1254920276 instance=ExtResource("15_0qdlq")]
 
-[node name="TowerPlacer" type="Node2D" parent="." unique_id=711084640 node_paths=PackedStringArray("UI_node", "touch_sprite", "place_sprite")]
+[node name="TowerPlacer" type="Node2D" parent="." unique_id=711084640 node_paths=PackedStringArray("touch_sprite", "place_sprite")]
 script = ExtResource("16_d6pxo")
-UI_node = NodePath("../UILayer/UI")
 touch_sprite = NodePath("../touch")
 place_sprite = NodePath("../place")

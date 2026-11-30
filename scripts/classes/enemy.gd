@@ -1,9 +1,6 @@
 class_name Enemy extends CharacterBody2D
 
-@export var max_health : float = 20.0
-@export var damage : float = 1.0
-@export var attack_speed : float = 1.0
-@export var speed : float = 50.0
+@export var stats : EnemyStats
 
 @export_group("Setup Nodes")
 @export var base_sprite: AnimatedSprite2D
@@ -22,14 +19,18 @@ var health : float:
 
 @export var health_bar : HealthBar
 
+var damage : float
+var speed : float
 var flip : bool = false
 var flip_timer : Timer = Timer.new()
 
 func _ready() -> void:
-	health = max_health
-	health_bar.set_max_health(max_health)
+	health = stats.max_health
+	speed = stats.speed
+	damage = stats.damage
+	health_bar.set_max_health(stats.max_health)
 	
-	attack_cooldown.wait_time = attack_speed
+	attack_cooldown.wait_time = stats.attack_speed
 	
 	flip_timer.one_shot = true
 	flip_timer.wait_time = 1
@@ -76,7 +77,7 @@ func attack() -> void:
 	for target in attack_area.get_overlapping_bodies():
 		# check if target is valid
 		if target.is_in_group("ally"):
-			DH.attack(target, self)
+			DH.attack(target, self, stats.status)
 			attack_cooldown.start()
 			break
 

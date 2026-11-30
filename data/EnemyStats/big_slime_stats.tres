@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://p70fpfetw62r"]
+
+[ext_resource type="Script" uid="uid://cmf0tsrs2aprb" path="res://scripts/resources/enemy_stats.gd" id="1_0fmfe"]
+
+[resource]
+script = ExtResource("1_0fmfe")
+damage = 4.0
+attack_speed = 2.0
+speed = 0.0
+metadata/_custom_type_script = "uid://cmf0tsrs2aprb"

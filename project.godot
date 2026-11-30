@@ -37,6 +37,7 @@ window/handheld/orientation=4
 enemy=""
 ally=""
 player=""
+Tower=""
 
 [input]
 

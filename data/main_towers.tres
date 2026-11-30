@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_iiwkq")
-slots = Array[int]([0, 3, 1, 2])
+slots = Array[int]([0, 3, 1, 4])
 metadata/_custom_type_script = "uid://dvsukgqmo7ql5"

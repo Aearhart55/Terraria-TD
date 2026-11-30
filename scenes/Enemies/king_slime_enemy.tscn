@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bohouulvdyotp" path="res://scripts/classes/melee_enemy.gd" id="1_0njpy"]
 [ext_resource type="Texture2D" uid="uid://xjcv2r6wdj3a" path="res://assets/Itch Towers/Enemies/spr_king_slime.png" id="2_0njpy"]
+[ext_resource type="Resource" uid="uid://cgwdt01vq6a6q" path="res://data/EnemyStats/king_slime_stats.tres" id="2_yb5yh"]
 [ext_resource type="Texture2D" uid="uid://dec5j80fsadsp" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 2/color4/sprite-sheet.png" id="3_tex8x"]
 [ext_resource type="Texture2D" uid="uid://cb4q2h3l404ed" path="res://assets/GUI_Pack/LifeBars/Round_LBs_4x8.png" id="12_fnja1"]
 [ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="13_j8l86"]
@@ -125,6 +126,7 @@ scale = Vector2(2, 2)
 collision_layer = 2
 script = ExtResource("1_0njpy")
 attack_sprite = NodePath("AttackArea/AttackAnims")
+stats = ExtResource("2_yb5yh")
 max_health = 100.0
 damage = 10.0
 attack_speed = 3.0

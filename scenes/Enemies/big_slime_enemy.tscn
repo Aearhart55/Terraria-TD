@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhbfceqd14mh0" path="res://assets/Itch Towers/Enemies/spr_big_slime.png" id="1_fdi7l"]
 [ext_resource type="Script" uid="uid://bohouulvdyotp" path="res://scripts/classes/melee_enemy.gd" id="1_ni6pp"]
 [ext_resource type="Texture2D" uid="uid://d3tn7fsx2xgx8" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 3/color1/frames/Slash3_color1_frame1.png" id="2_cwbth"]
+[ext_resource type="Resource" uid="uid://p70fpfetw62r" path="res://data/EnemyStats/big_slime_stats.tres" id="2_m4p3a"]
 [ext_resource type="Texture2D" uid="uid://bct2o1c2twev0" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 3/color1/frames/Slash3_color1_frame2.png" id="3_ni6pp"]
 [ext_resource type="Texture2D" uid="uid://c3s8s3srp7uay" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 3/color1/frames/Slash3_color1_frame3.png" id="4_m4p3a"]
 [ext_resource type="Texture2D" uid="uid://nr4kbd7mlkod" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 3/color1/frames/Slash3_color1_frame4.png" id="5_lti6o"]
@@ -106,6 +107,7 @@ region = Rect2(0, 309, 12, 3)
 collision_layer = 2
 script = ExtResource("1_ni6pp")
 attack_sprite = NodePath("AttackArea/AttackAnims")
+stats = ExtResource("2_m4p3a")
 damage = 4.0
 attack_speed = 2.0
 speed = 12.0
