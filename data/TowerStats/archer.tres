@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TowerStats" format=3 uid="uid://dd7q312kahmds"]
+
+[ext_resource type="Script" uid="uid://prvfu1dfgl5v" path="res://scripts/resources/tower_stats.gd" id="1_kn5uq"]
+
+[resource]
+script = ExtResource("1_kn5uq")
+cooldown = 1.0
+damage = 2.0
+speed = 300.0
+bullet_life_span = 5.0
+metadata/_custom_type_script = "uid://prvfu1dfgl5v"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TowerStats" format=3 uid="uid://bnwogswx2p62p"]
+
+[ext_resource type="Script" uid="uid://prvfu1dfgl5v" path="res://scripts/resources/tower_stats.gd" id="1_05st2"]
+[ext_resource type="PackedScene" uid="uid://cy1jy62aai5d2" path="res://scenes/Status/poison_status.tscn" id="2_frmnw"]
+
+[resource]
+script = ExtResource("1_05st2")
+cooldown = 1.0
+damage = 1.0
+speed = 200.0
+status = Array[PackedScene]([ExtResource("2_frmnw")])
+bullet_life_span = 5.0
+metadata/_custom_type_script = "uid://prvfu1dfgl5v"
