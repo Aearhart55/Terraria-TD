@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dgasfkaeddqc3" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 3/color2/sprite-sheet.png" id="3_q0tqt"]
 [ext_resource type="Texture2D" uid="uid://cb4q2h3l404ed" path="res://assets/GUI_Pack/LifeBars/Round_LBs_4x8.png" id="4_7jpon"]
 [ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="5_geink"]
+[ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="7_o8nlx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8rye"]
 size = Vector2(8, 10.25)
@@ -138,18 +139,114 @@ region = Rect2(16, 285, 12, 3)
 atlas = ExtResource("4_7jpon")
 region = Rect2(0, 285, 12, 3)
 
-[node name="Bat" type="CharacterBody2D" unique_id=1102420310 node_paths=PackedStringArray("attack_sprite", "base_sprite", "attack_area", "attack_cooldown", "health_bar") groups=["enemy"]]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbl1g"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(0, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uplxu"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(32, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feow2"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(64, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd3ve"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(96, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rrw6"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(128, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7vj"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(160, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eluul"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(192, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lk0tx"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(224, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeici"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(256, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xsjg"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(288, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlum5"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(320, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpqee"]
+atlas = ExtResource("7_o8nlx")
+region = Rect2(352, 0, 32, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7jpon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbl1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uplxu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_feow2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd3ve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rrw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7vj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eluul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lk0tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeici")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xsjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlum5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpqee")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.0
+}]
+
+[node name="Bat" type="CharacterBody2D" unique_id=1102420310 node_paths=PackedStringArray("attack_sprite", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
 collision_layer = 2
 script = ExtResource("1_4pn3w")
 attack_sprite = NodePath("AttackArea/AttackAnims")
 stats = ExtResource("2_q0tqt")
-max_health = 4.0
-damage = 3.0
-attack_speed = 0.5
-speed = 30.0
 base_sprite = NodePath("BaseSprite")
 attack_area = NodePath("AttackArea")
 attack_cooldown = NodePath("AttackCooldown")
+heal_anim = NodePath("heal")
+collider = NodePath("CollisionShape2D")
 health_bar = NodePath("HealthBar")
 metadata/_custom_type_script = "uid://14mus7wgo41f"
 
@@ -199,3 +296,7 @@ texture_progress = SubResource("AtlasTexture_seqcq")
 script = ExtResource("5_geink")
 visibility_time = 0.5
 metadata/_custom_type_script = "uid://ik158wrlh402"
+
+[node name="heal" type="AnimatedSprite2D" parent="." unique_id=470092869]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_7jpon")

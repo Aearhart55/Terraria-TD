@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s6507xtmgw6k" path="res://scripts/classes/bullet.gd" id="1_mnce1"]
 [ext_resource type="Texture2D" uid="uid://cdd6gflo22x0n" path="res://assets/PixelProjectiles/03_Fireballs/fireball_small_32_right_32x32_12f.png" id="2_6lkpc"]
+[ext_resource type="PackedScene" uid="uid://bcmjhwceg5vhu" path="res://scenes/Status/burn_status.tscn" id="2_ayq1y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jed6l"]
 radius = 4.0
@@ -107,6 +108,7 @@ script = ExtResource("1_mnce1")
 speed = 100.0
 life_span = 1.5
 damage = 3.0
+status = Array[PackedScene]([ExtResource("2_ayq1y")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=769876693]
 shape = SubResource("CircleShape2D_jed6l")

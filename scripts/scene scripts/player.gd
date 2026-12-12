@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
-const SPEED : float = 200.0
-const JUMP_VELOCITY : float = -300.0
+signal damage_taken
+signal died
+signal healed
 
 @export var max_health : float = 20.0
 @export var passive_heal_value : float = 0.5
@@ -26,7 +27,12 @@ var health : float:
 		health_bar.update(health)
 		
 		if health <= 0:
+			died.emit()
 			death()
+			
+var speed : float = 200.0
+var jump_velocity : float = -300.0
+
 var active_status : Array[Status]
 
 # Movement vars
@@ -105,7 +111,7 @@ func _physics_process(delta: float) -> void:
 	
 	# jump func
 	if Input.is_action_just_pressed("up") and (can_jump or infinite_jump):
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jump_velocity
 		jump_count -= 1
 		if jump_count <= 0:
 			can_jump = false
@@ -115,7 +121,7 @@ func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("left", "right")
 	
 	if direction:
-		velocity.x = lerpf(velocity.x, direction * SPEED, acceleration_percent)
+		velocity.x = lerpf(velocity.x, direction * speed, acceleration_percent)
 		
 		if (not base_sprite.is_playing() and not base_sprite.animation == "fall") or base_sprite.animation == "idle":
 			base_sprite.play("run")
@@ -128,7 +134,7 @@ func _physics_process(delta: float) -> void:
 			attack_component.is_flipped = true
 		
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
 		if not base_sprite.is_playing() and not base_sprite.animation == "fall" or base_sprite.animation == "run":
 			base_sprite.play("idle")
 	
@@ -140,6 +146,7 @@ func take_damage(dmg : float) -> void:
 	if immune or dead or (base_sprite.is_playing() and base_sprite.animation == "hurt"):
 		return
 	health -= dmg
+	damage_taken.emit(dmg)
 	
 	passive_heal_timer.start()
 	
@@ -167,9 +174,11 @@ func heal(hp : float) -> void:
 		return
 		
 	if health + hp >= max_health:
+		healed.emit(max_health - health)
 		health = max_health
 		passive_heal_timer.stop()
 	else:
+		healed.emit(hp)
 		health += hp
 	
 	heal_anim.play("default")

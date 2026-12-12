@@ -1,5 +1,9 @@
 extends StaticBody2D
 
+signal damage_taken
+signal died
+signal healed
+
 @export var health_bar : HealthBar
 @export var sprite : AnimatedSprite2D
 @export var heal_anim : AnimatedSprite2D
@@ -14,6 +18,7 @@ var health : float:
 		health_bar.update(health)
 		
 		if health <= 0:
+			died.emit()
 			death()
 
 var active_status : Array[Status]
@@ -33,6 +38,7 @@ func take_damage(dmg : float) -> void:
 		return
 		
 	health -= dmg
+	damage_taken.emit(dmg)
 	passive_heal_timer.start()
 	sprite.modulate = Color.CRIMSON
 	await get_tree().create_timer(.1).timeout
@@ -43,9 +49,11 @@ func death() -> void:
 
 func heal(hp : float) -> void:
 	if health + hp >= max_health:
+		healed.emit(max_health - health)
 		health = max_health
 		passive_heal_timer.stop()
 	else:
+		healed.emit(hp)
 		health += hp
 	
 	heal_anim.play("default")

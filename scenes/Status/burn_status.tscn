@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bcmjhwceg5vhu"]
+
+[ext_resource type="Texture2D" uid="uid://bby3kx7fw5vms" path="res://assets/PixelStatusFX/01_Debuff_Overlays/burning_loop_32x48_32x48_8f.png" id="1_cvv4h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvv4h"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(0, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmm5m"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(32, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ubxc"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(64, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjhv5"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(96, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbpyn"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(128, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj4bk"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(160, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqlfo"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(192, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmar3"]
+atlas = ExtResource("1_cvv4h")
+region = Rect2(224, 0, 32, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jed6l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvv4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmm5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ubxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjhv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbpyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj4bk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqlfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmar3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_cvv4h"]
+resource_name = "burn_status"
+script/source = "extends Status
+
+@export var damage : float = 1.0
+
+@export var tick_rate : float
+@export var tick_timer : Timer
+
+@export var area : Area2D
+var status : Array[PackedScene] = []
+var packed_self : PackedScene = PackedScene.new()
+
+
+func start() -> void:
+	super.start()
+	
+	packed_self.pack(self)
+	status = [packed_self]
+	
+	tick_timer.wait_time = tick_rate
+	tick_timer.timeout.connect(burn)
+	tick_timer.call_deferred(\"start\")
+	
+	if parent.has_signal(\"died\"):
+		parent.died.connect(_on_death)
+
+func _on_death() -> void:
+	for enemy in area.get_overlapping_bodies():
+		if enemy is Enemy and enemy != parent:
+			var enemy_tags : Array[String] = []
+			for enemy_status in enemy.active_status:
+				enemy_tags.append(enemy_status.tag)
+			if not (enemy_tags.has(tag) or enemy.is_dead):
+				DH.attack(enemy, self, status)
+	parent.died.disconnect(_on_death)
+	parent.deathrattle.emit()
+
+func burn() -> void:
+	DH.attack(parent, self)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ubxc"]
+radius = 62.289646
+
+[node name="burn_status" type="AnimatedSprite2D" unique_id=1453949919 node_paths=PackedStringArray("tick_timer", "area")]
+show_behind_parent = true
+z_index = 1
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_jed6l")
+autoplay = "default"
+frame = 4
+frame_progress = 0.96361417
+script = SubResource("GDScript_cvv4h")
+tick_rate = 1.0
+tick_timer = NodePath("tick_timer")
+area = NodePath("Area2D")
+duration = 4.0
+tag = "burn_status"
+metadata/_custom_type_script = "uid://d1xsyt47qlwjd"
+
+[node name="tick_timer" type="Timer" parent="." unique_id=656720632]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1821552263]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1104118343]
+shape = SubResource("CircleShape2D_3ubxc")

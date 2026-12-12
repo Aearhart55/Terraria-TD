@@ -20,7 +20,8 @@ func attack(reciever : Node, attacker : Node, status_scenes: Array[PackedScene] 
 		
 		if not active_status:
 			for new_status : Status in status:
-				reciever.add_child(new_status)
+				new_status.parent = reciever
+				reciever.call_deferred("add_child", new_status)
 				new_status.start()
 				active_status = reciever.active_status
 		
@@ -34,7 +35,8 @@ func attack(reciever : Node, attacker : Node, status_scenes: Array[PackedScene] 
 						current_status.reset_status()
 						
 				if not is_matching_status:
-					reciever.add_child(new_status)
+					new_status.parent = reciever
+					reciever.call_deferred("add_child", new_status)
 					new_status.start()
 					
 	if active_status:
@@ -46,3 +48,10 @@ func attack(reciever : Node, attacker : Node, status_scenes: Array[PackedScene] 
 	reciever.take_damage(final_damage)
 	
 	return final_damage
+
+func direct_attack(reciever : Node, damage : float, status_scenes: Array[PackedScene] = []) -> float:
+	var attacker = Enemy.new()
+	attacker.damage = damage
+	attacker.name = "temp_attacker_node"
+	
+	return attack(reciever, attacker, status_scenes)

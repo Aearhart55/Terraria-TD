@@ -1,11 +1,20 @@
 class_name Enemy extends CharacterBody2D
 
+signal damage_taken
+signal died
+signal deathrattle
+signal healed
+signal damage_delt
+
 @export var stats : EnemyStats
 
 @export_group("Setup Nodes")
 @export var base_sprite: AnimatedSprite2D
 @export var attack_area: Area2D
 @export var attack_cooldown: Timer
+@export var heal_anim : AnimatedSprite2D
+@export var collider : CollisionShape2D
+
 var active_status : Array[Status]
 var base_modulate : Color = Color.WHITE
 	
@@ -15,6 +24,7 @@ var health : float:
 		health_bar.update(health)
 		
 		if health <= 0:
+			died.emit()
 			death()
 
 @export var health_bar : HealthBar
@@ -23,6 +33,7 @@ var damage : float
 var speed : float
 var flip : bool = false
 var flip_timer : Timer = Timer.new()
+var is_dead : bool = false
 
 func _ready() -> void:
 	health = stats.max_health
@@ -46,6 +57,9 @@ func flip_sprites() -> void:
 	base_sprite.flip_h = flip
 		
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+		
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	else:
@@ -71,25 +85,43 @@ func walk() -> void:
 
 func attack() -> void:
 	# check if can attack 
-	if not attack_cooldown.is_stopped():
+	if not attack_cooldown.is_stopped() or is_dead:
 		return
 		
 	for target in attack_area.get_overlapping_bodies():
 		# check if target is valid
 		if target.is_in_group("ally"):
-			DH.attack(target, self, stats.status)
+			damage_delt.emit(DH.attack(target, self, stats.status))
 			attack_cooldown.start()
 			break
 
 func take_damage(dmg : float) -> void:
 	health -= dmg
+	damage_taken.emit(dmg)
 	
 	base_sprite.modulate = Color.CRIMSON
 	await get_tree().create_timer(.1).timeout
 	base_sprite.modulate = base_modulate
 	
 func death() -> void:
-	queue_free()
+	collider.set_deferred("disabled", true)
+	is_dead = true
+	
+	if died.has_connections():
+		await deathrattle
+		death()
+	else:
+		queue_free()
+
+func heal(hp : float) -> void:
+	if health + hp >= stats.max_health:
+		healed.emit(stats.max_health - health)
+		health = stats.max_health
+	else:
+		healed.emit(hp)
+		health += hp
+	
+	heal_anim.play("default")
 
 func check_direction() -> void:
 	if flip_timer.is_stopped():
