@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://fjv700keo5dj" path="res://scripts/classes/touch_button.gd" id="8_u6q2i"]
 [ext_resource type="Texture2D" uid="uid://c0di2v1i8s3e7" path="res://assets/GUI_Pack/Containers/Frames_DarkBG_32x32export.png" id="13_alvv5"]
 [ext_resource type="Script" uid="uid://bwjewur4paucl" path="res://scripts/classes/input_button.gd" id="14_0odk7"]
+[ext_resource type="PackedScene" uid="uid://dstauxpqx8qt7" path="res://assets/cash_particle.tscn" id="14_uw5bg"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2ttv2"]
 load_path = "res://.godot/imported/Square_Buttons_16x16px.png-c705aff990883073c650b23ccf94c8fa.ctex"
@@ -210,9 +211,21 @@ region = Rect2(48, 36, 8, 12)
 resource_name = "money_label"
 script/source = "extends Label
 
+@export var cash_particle : GPUParticles2D
+
+var prior_value : int = Global.player_cash
+
 func _ready() -> void:
-	Global.money_update.connect(func(value : int): text = \"$\" + str(value))
+	Signals.money_changed.connect(cash_update)
 	text = \"$\" + str(Global.player_cash)
+	
+func cash_update(value : int) -> void:
+	text = \"$\" + str(value)
+	if value > prior_value:
+		cash_particle.amount = clampi(value - prior_value, 1, 5)
+		cash_particle.emitting = true
+	
+	prior_value = value
 "
 
 [sub_resource type="GDScript" id="GDScript_t1j05"]
@@ -834,7 +847,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_ppsko")
 stretch_mode = 5
 
-[node name="Money" type="Label" parent="." unique_id=1560973851]
+[node name="Money" type="Label" parent="." unique_id=1560973851 node_paths=PackedStringArray("cash_particle")]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 3.0
@@ -845,6 +858,10 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_84lt7")
 text = "$00"
 script = SubResource("GDScript_0odk7")
+cash_particle = NodePath("GPUParticles2D")
+
+[node name="GPUParticles2D" parent="Money" unique_id=512636477 instance=ExtResource("14_uw5bg")]
+position = Vector2(3, 8)
 
 [node name="RemainingEnemies" type="Label" parent="." unique_id=640183115]
 layout_mode = 0

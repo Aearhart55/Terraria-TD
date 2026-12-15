@@ -17,7 +17,7 @@ size = Vector2(14, 15)
 [node name="PoisonTurret" type="Sprite2D" unique_id=269105193]
 z_index = -1
 texture = ExtResource("1_fjpny")
-offset = Vector2(0, -13)
+offset = Vector2(0, -12)
 script = ExtResource("2_fjpny")
 stats = ExtResource("3_8rhv7")
 

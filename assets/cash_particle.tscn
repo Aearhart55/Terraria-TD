@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dstauxpqx8qt7"]
+
+[ext_resource type="Texture2D" uid="uid://bct4cdf1fbe3v" path="res://assets/dollar-sign-svgrepo-com.svg" id="1_d5r5b"]
+
+[sub_resource type="Gradient" id="Gradient_16lhs"]
+offsets = PackedFloat32Array(0.0091743115, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8rhv7"]
+gradient = SubResource("Gradient_16lhs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vpvf3"]
+particle_flag_disable_z = true
+initial_velocity_min = -10.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -20, 0)
+linear_accel_min = -10.000002
+linear_accel_max = 9.999997
+color_ramp = SubResource("GradientTexture1D_8rhv7")
+
+[node name="cash" type="GPUParticles2D" unique_id=512636477]
+emitting = false
+amount = 1
+texture = ExtResource("1_d5r5b")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vpvf3")

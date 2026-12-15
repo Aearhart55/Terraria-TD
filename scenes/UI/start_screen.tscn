@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ct50ab88kqh4h" path="res://assets/Four Skies/Noon/05-green-foothills.png" id="5_odu2v"]
 [ext_resource type="Texture2D" uid="uid://8apq1wg6jvg2" path="res://assets/Four Skies/Noon/06-sunlit-pine-forest.png" id="6_fob0x"]
 [ext_resource type="FontFile" uid="uid://cwi14pqrh43uo" path="res://assets/monogram.ttf" id="7_qy2iw"]
+[ext_resource type="PackedScene" uid="uid://dstauxpqx8qt7" path="res://assets/cash_particle.tscn" id="9_qy2iw"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_livli"]
 load_path = "res://.godot/imported/Square_Buttons_16x16px.png-c705aff990883073c650b23ccf94c8fa.ctex"
@@ -237,3 +238,6 @@ text = "Options"
 script = ExtResource("1_o7i0r")
 scene_name = "options_screen"
 metadata/_custom_type_script = "uid://bb7fugtbpyd3l"
+
+[node name="cash" parent="." unique_id=512636477 instance=ExtResource("9_qy2iw")]
+position = Vector2(60, 299)

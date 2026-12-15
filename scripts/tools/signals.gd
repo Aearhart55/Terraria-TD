@@ -17,3 +17,6 @@ signal level_lost
 # towers
 signal tower_slot_pressed() # passes Towers.Type
 signal toggled_build_mode(bool)
+
+# general
+signal money_changed(int)
