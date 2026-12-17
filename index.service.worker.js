@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797319477|21237672408';
+const CACHE_VERSION = '1797487506|23263056843';
 /** @type {string} */
 const CACHE_PREFIX = 'Terraria-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
