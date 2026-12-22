@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://431t47sm6qbf"]
+
+[ext_resource type="Texture2D" uid="uid://ci38av0h7q0pi" path="res://assets/tower_base.png" id="1_43vy5"]
+[ext_resource type="Script" uid="uid://cu8gv1vidv6g0" path="res://scripts/classes/tower.gd" id="2_hhyh6"]
+[ext_resource type="Resource" uid="uid://dd7q312kahmds" path="res://data/TowerStats/archer.tres" id="3_crm5u"]
+[ext_resource type="Script" uid="uid://c0o7n6fv48v3l" path="res://scripts/classes/state_machine.gd" id="4_sqacb"]
+[ext_resource type="Script" uid="uid://bl8ek7e62ge17" path="res://scripts/scene scripts/turret_firing.gd" id="5_64dsa"]
+[ext_resource type="PackedScene" uid="uid://byjc87yv2lp6r" path="res://scenes/Towers/stone_bullet.tscn" id="6_hhyh6"]
+[ext_resource type="Script" uid="uid://b532acgqa2cj2" path="res://scripts/scene scripts/turret_idle.gd" id="7_t568g"]
+[ext_resource type="Script" uid="uid://da0ijlksdjx8w" path="res://scripts/components/interaction_area.gd" id="8_wlg1x"]
+[ext_resource type="Texture2D" uid="uid://8soo6mxdvx73" path="res://assets/PixelProjectiles/05_Thrown_Weapons/rock_tumble_32_32x32_8f.png" id="9_hhyh6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jed6l"]
+radius = 91.02197
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sbbs"]
+size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhyh6"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crm5u"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqacb"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64dsa"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlehq"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t568g"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlg1x"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0q58m"]
+atlas = ExtResource("9_hhyh6")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c5swl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhyh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crm5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqacb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64dsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlehq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t568g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlg1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0q58m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="StoneTurret" type="Sprite2D" unique_id=269105193 groups=["Tower"]]
+z_index = -1
+texture = ExtResource("1_43vy5")
+offset = Vector2(0, -16)
+script = ExtResource("2_hhyh6")
+stats = ExtResource("3_crm5u")
+
+[node name="bullet_orgin" type="Marker2D" parent="." unique_id=1955310327]
+position = Vector2(0, -39)
+
+[node name="StateMachine" type="Node" parent="." unique_id=2095937417 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_sqacb")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://c0o7n6fv48v3l"
+
+[node name="Firing" type="Node" parent="StateMachine" unique_id=259666605 node_paths=PackedStringArray("attack_area", "idle_state", "bullet_orgin", "cooldown_timer", "tower")]
+script = ExtResource("5_64dsa")
+attack_area = NodePath("../../Attack Range")
+idle_state = NodePath("../Idle")
+bullet_orgin = NodePath("../../bullet_orgin")
+cooldown_timer = NodePath("CooldownTimer")
+tower = NodePath("../..")
+projectile = ExtResource("6_hhyh6")
+metadata/_custom_type_script = "uid://bdn87p4ijh16i"
+
+[node name="CooldownTimer" type="Timer" parent="StateMachine/Firing" unique_id=1269816728]
+one_shot = true
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1729520665 node_paths=PackedStringArray("attack_area", "attack_state")]
+script = ExtResource("7_t568g")
+attack_area = NodePath("../../Attack Range")
+attack_state = NodePath("../Firing")
+metadata/_custom_type_script = "uid://bdn87p4ijh16i"
+
+[node name="Attack Range" type="Area2D" parent="." unique_id=1930831955]
+collision_layer = 2
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Range" unique_id=19597647]
+shape = SubResource("CircleShape2D_jed6l")
+
+[node name="InteractionRange" type="Area2D" parent="." unique_id=2026434843]
+collision_layer = 32
+collision_mask = 4
+input_pickable = false
+monitoring = false
+monitorable = false
+script = ExtResource("8_wlg1x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRange" unique_id=1606832444]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_5sbbs")
+debug_color = Color(0.47876668, 0.45538813, 0.9577587, 0.41960785)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=187307553]
+position = Vector2(0, -39)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_c5swl")
+autoplay = "default"
+frame_progress = 0.5094108

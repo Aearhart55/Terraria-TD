@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://byjc87yv2lp6r"]
+
+[ext_resource type="Script" uid="uid://s6507xtmgw6k" path="res://scripts/classes/bullet.gd" id="1_700ss"]
+[ext_resource type="Texture2D" uid="uid://8soo6mxdvx73" path="res://assets/PixelProjectiles/05_Thrown_Weapons/rock_tumble_32_32x32_8f.png" id="2_700ss"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jed6l"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsp5l"]
+atlas = ExtResource("2_700ss")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpe0b"]
+atlas = ExtResource("2_700ss")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47a08"]
+atlas = ExtResource("2_700ss")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd2l4"]
+atlas = ExtResource("2_700ss")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x7wp"]
+atlas = ExtResource("2_700ss")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on3uo"]
+atlas = ExtResource("2_700ss")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sis5a"]
+atlas = ExtResource("2_700ss")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuwvr"]
+atlas = ExtResource("2_700ss")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wjte1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsp5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpe0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47a08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd2l4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1x7wp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on3uo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sis5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuwvr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="StoneBullet" type="Area2D" unique_id=1756372708]
+collision_layer = 0
+collision_mask = 2
+input_pickable = false
+monitorable = false
+script = ExtResource("1_700ss")
+damage = 2.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=769876693]
+shape = SubResource("CircleShape2D_jed6l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=441532866]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_wjte1")
+autoplay = "default"
+frame_progress = 0.24315655
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
