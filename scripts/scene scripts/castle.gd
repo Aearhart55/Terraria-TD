@@ -8,8 +8,9 @@ signal healed
 @export var sprite : AnimatedSprite2D
 @export var heal_anim : AnimatedSprite2D
 @export var passive_heal_timer : Timer
-@export var passive_heal_value : float = 0.5
+@export var base_passive_heal_value : float = 0.5
 @export var passive_heal_rate : float = 1
+@export var status_bus : StatusBus
 
 @export var max_health : float = 20.0
 var health : float:
@@ -21,7 +22,7 @@ var health : float:
 			died.emit()
 			death()
 
-var active_status : Array[Status]
+var passive_heal_value : float
 
 # Debug
 var immune : bool = Settings.hub_immunity
@@ -29,20 +30,28 @@ var immune : bool = Settings.hub_immunity
 func _ready() -> void:
 	health = max_health
 	health_bar.set_max_health(max_health)
+	passive_heal_value = base_passive_heal_value
 	
 	passive_heal_timer.wait_time = passive_heal_rate
 	passive_heal_timer.timeout.connect(func(): heal(passive_heal_value))
 
-func take_damage(dmg : float) -> void:
+	status_bus.status_changed.connect(update_stats)
+	
+func take_damage(dmg : float) -> float:
 	if immune:
-		return
+		return 0.0
 		
-	health -= dmg
-	damage_taken.emit(dmg)
+	var adjusted_dmg : float = status_bus.get_mutation("take_damage", dmg)
+	health -= adjusted_dmg
+	damage_taken.emit(adjusted_dmg)
+	
 	passive_heal_timer.start()
+	
 	sprite.modulate = Color.CRIMSON
 	await get_tree().create_timer(.1).timeout
 	sprite.modulate = Color.WHITE
+	
+	return adjusted_dmg
 
 func death() -> void:
 	Signals.level_lost.emit()
@@ -57,3 +66,8 @@ func heal(hp : float) -> void:
 		health += hp
 	
 	heal_anim.play("default")
+
+func update_stats() -> void:
+	health = status_bus.get_mutation("health", health)
+	passive_heal_timer.wait_time = status_bus.get_mutation("passive_heal_rate", passive_heal_rate)
+	passive_heal_value = status_bus.get_mutation("passive_heal_value", base_passive_heal_value)

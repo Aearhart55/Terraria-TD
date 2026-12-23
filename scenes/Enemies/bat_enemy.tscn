@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cb4q2h3l404ed" path="res://assets/GUI_Pack/LifeBars/Round_LBs_4x8.png" id="4_7jpon"]
 [ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="5_geink"]
 [ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="7_o8nlx"]
+[ext_resource type="Script" uid="uid://djo6ke8q4jd7d" path="res://scripts/classes/status_bus.gd" id="8_7jpon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8rye"]
 size = Vector2(8, 10.25)
@@ -237,11 +238,12 @@ animations = [{
 "speed": 14.0
 }]
 
-[node name="Bat" type="CharacterBody2D" unique_id=1102420310 node_paths=PackedStringArray("attack_sprite", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
+[node name="Bat" type="CharacterBody2D" unique_id=1102420310 node_paths=PackedStringArray("attack_sprite", "status_bus", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
 collision_layer = 2
 script = ExtResource("1_4pn3w")
 attack_sprite = NodePath("AttackArea/AttackAnims")
 stats = ExtResource("2_q0tqt")
+status_bus = NodePath("StatusBus")
 base_sprite = NodePath("BaseSprite")
 attack_area = NodePath("AttackArea")
 attack_cooldown = NodePath("AttackCooldown")
@@ -300,3 +302,8 @@ metadata/_custom_type_script = "uid://ik158wrlh402"
 [node name="heal" type="AnimatedSprite2D" parent="." unique_id=470092869]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_7jpon")
+
+[node name="StatusBus" type="Node2D" parent="." unique_id=1307407515 node_paths=PackedStringArray("parent")]
+script = ExtResource("8_7jpon")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://djo6ke8q4jd7d"

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cgwdt01vq6a6q" path="res://data/EnemyStats/king_slime_stats.tres" id="2_yb5yh"]
 [ext_resource type="Texture2D" uid="uid://dec5j80fsadsp" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 2/color4/sprite-sheet.png" id="3_tex8x"]
 [ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="7_0w8wb"]
+[ext_resource type="Script" uid="uid://djo6ke8q4jd7d" path="res://scripts/classes/status_bus.gd" id="8_q2d3y"]
 [ext_resource type="Texture2D" uid="uid://cb4q2h3l404ed" path="res://assets/GUI_Pack/LifeBars/Round_LBs_4x8.png" id="12_fnja1"]
 [ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="13_j8l86"]
 
@@ -220,12 +221,13 @@ animations = [{
 "speed": 14.0
 }]
 
-[node name="KingSlime" type="CharacterBody2D" unique_id=1869979890 node_paths=PackedStringArray("attack_sprite", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
+[node name="KingSlime" type="CharacterBody2D" unique_id=1869979890 node_paths=PackedStringArray("attack_sprite", "status_bus", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
 scale = Vector2(2, 2)
 collision_layer = 2
 script = ExtResource("1_0njpy")
 attack_sprite = NodePath("AttackArea/AttackAnims")
 stats = ExtResource("2_yb5yh")
+status_bus = NodePath("StatusBus")
 base_sprite = NodePath("BaseSprite")
 attack_area = NodePath("AttackArea")
 attack_cooldown = NodePath("AttackCooldown")
@@ -282,3 +284,8 @@ metadata/_custom_type_script = "uid://ik158wrlh402"
 [node name="heal" type="AnimatedSprite2D" parent="." unique_id=1689251194]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_q2d3y")
+
+[node name="StatusBus" type="Node2D" parent="." unique_id=1192983781 node_paths=PackedStringArray("parent")]
+script = ExtResource("8_q2d3y")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://djo6ke8q4jd7d"

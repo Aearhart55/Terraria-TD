@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="3_rjj26"]
 [ext_resource type="FontFile" uid="uid://cwi14pqrh43uo" path="res://assets/monogram.ttf" id="5_jxdab"]
 [ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="6_7pkwf"]
+[ext_resource type="Script" uid="uid://djo6ke8q4jd7d" path="res://scripts/classes/status_bus.gd" id="7_ha01g"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jed6l"]
 radius = 27.0
@@ -164,7 +165,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="castle" type="StaticBody2D" unique_id=1916610260 node_paths=PackedStringArray("health_bar", "sprite", "heal_anim", "passive_heal_timer") groups=["ally"]]
+[node name="castle" type="StaticBody2D" unique_id=1916610260 node_paths=PackedStringArray("health_bar", "sprite", "heal_anim", "passive_heal_timer", "status_bus") groups=["ally"]]
 collision_layer = 36
 collision_mask = 4
 script = ExtResource("1_0ysgy")
@@ -172,6 +173,7 @@ health_bar = NodePath("HealthBar")
 sprite = NodePath("AnimatedSprite2D")
 heal_anim = NodePath("heal")
 passive_heal_timer = NodePath("PassiveHealTimer")
+status_bus = NodePath("StatusBus")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=109020498]
 position = Vector2(0, 9)
@@ -242,3 +244,8 @@ vertical_alignment = 1
 sprite_frames = SubResource("SpriteFrames_w8rye")
 frame = 12
 frame_progress = 1.0
+
+[node name="StatusBus" type="Node2D" parent="." unique_id=1225820099 node_paths=PackedStringArray("parent")]
+script = ExtResource("7_ha01g")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://djo6ke8q4jd7d"

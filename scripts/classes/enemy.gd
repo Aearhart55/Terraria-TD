@@ -2,20 +2,19 @@ class_name Enemy extends CharacterBody2D
 
 signal damage_taken
 signal died
-signal deathrattle
 signal healed
 signal damage_delt
 
 @export var stats : EnemyStats
 
 @export_group("Setup Nodes")
+@export var status_bus : StatusBus
 @export var base_sprite: AnimatedSprite2D
 @export var attack_area: Area2D
 @export var attack_cooldown: Timer
 @export var heal_anim : AnimatedSprite2D
 @export var collider : CollisionShape2D
 
-var active_status : Array[Status]
 var base_modulate : Color = Color.WHITE
 	
 var health : float:
@@ -42,6 +41,9 @@ func _ready() -> void:
 	health_bar.set_max_health(stats.max_health)
 	
 	attack_cooldown.wait_time = stats.attack_speed
+	
+	status_bus.status_changed.connect(update_stats)
+	status_bus.deathrattle_finished.connect(func(): queue_free())
 	
 	flip_timer.one_shot = true
 	flip_timer.wait_time = 1
@@ -91,27 +93,25 @@ func attack() -> void:
 	for target in attack_area.get_overlapping_bodies():
 		# check if target is valid
 		if target.is_in_group("ally"):
-			damage_delt.emit(DH.attack(target, self, stats.status))
+			damage_delt.emit(await DH.attack(target, self, stats.status))
 			attack_cooldown.start()
 			break
 
-func take_damage(dmg : float) -> void:
-	health -= dmg
-	damage_taken.emit(dmg)
+func take_damage(dmg : float) -> float:
+	var adjusted_dmg : float = status_bus.get_mutation("take_damage", dmg)
+	health -= adjusted_dmg
+	damage_taken.emit(adjusted_dmg)
 	
 	base_sprite.modulate = Color.CRIMSON
 	await get_tree().create_timer(.1).timeout
 	base_sprite.modulate = base_modulate
 	
+	return adjusted_dmg
+	
 func death() -> void:
 	collider.set_deferred("disabled", true)
 	is_dead = true
-	
-	if died.has_connections():
-		await deathrattle
-		death()
-	else:
-		queue_free()
+	status_bus.do_deathrattle()
 
 func heal(hp : float) -> void:
 	if health + hp >= stats.max_health:
@@ -128,3 +128,9 @@ func check_direction() -> void:
 		flip = !flip
 		flip_sprites()
 		flip_timer.start()
+
+func update_stats() -> void:
+	health = status_bus.get_mutation("health", health)
+	speed = status_bus.get_mutation("speed", stats.speed)
+	damage = status_bus.get_mutation("damage", stats.damage)
+	attack_cooldown.wait_time = status_bus.get_mutation("attack_speed", stats.attack_speed)

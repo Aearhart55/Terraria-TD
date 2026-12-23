@@ -5,9 +5,11 @@ signal died
 signal healed
 
 @export var max_health : float = 20.0
-@export var passive_heal_value : float = 0.5
+@export var base_passive_heal_value : float = 0.5
 @export var passive_heal_rate : float = 1
+@export var base_speed : float = 200.0
 @export_group("Setup Nodes")
+@export var status_bus : StatusBus
 @export var respawn_point : Node2D
 @export var health_bar : HealthBar
 @export var base_sprite : AnimatedSprite2D
@@ -30,10 +32,9 @@ var health : float:
 			died.emit()
 			death()
 			
-var speed : float = 200.0
+var speed : float
+var passive_heal_value : float
 var jump_velocity : float = -300.0
-
-var active_status : Array[Status]
 
 # Movement vars
 var direction : float
@@ -50,6 +51,11 @@ func _ready() -> void:
 	# Set health to max and init healthbar
 	health = max_health
 	health_bar.set_max_health(max_health)
+	
+	speed = base_speed
+	passive_heal_value = base_passive_heal_value
+	
+	status_bus.status_changed.connect(update_stats)
 	
 	#passive heal setup
 	passive_heal_timer.wait_time = passive_heal_rate
@@ -140,19 +146,21 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-
-func take_damage(dmg : float) -> void:
+func take_damage(dmg : float) -> float:
 	# immunity conditions to skip
 	if immune or dead or (base_sprite.is_playing() and base_sprite.animation == "hurt"):
-		return
-	health -= dmg
-	damage_taken.emit(dmg)
+		return 0.0
+	var adjusted_dmg : float = status_bus.get_mutation("take_damage", dmg)
+	health -= adjusted_dmg
+	damage_taken.emit(adjusted_dmg)
 	
 	passive_heal_timer.start()
 	
 	# stops hurt overruling dead
 	if base_sprite.animation != "death":
 		base_sprite.play("hurt")
+	
+	return adjusted_dmg
 
 func death() -> void:
 	# play anim
@@ -182,3 +190,9 @@ func heal(hp : float) -> void:
 		health += hp
 	
 	heal_anim.play("default")
+
+func update_stats() -> void:
+	speed = status_bus.get_mutation("speed", base_speed)
+	health = status_bus.get_mutation("health", health)
+	passive_heal_timer.wait_time = status_bus.get_mutation("passive_heal_rate", passive_heal_rate)
+	passive_heal_value = status_bus.get_mutation("passive_heal_value", base_passive_heal_value)

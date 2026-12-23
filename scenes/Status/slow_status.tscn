@@ -99,28 +99,26 @@ resource_name = "slow_status"
 script/source = "extends Status
 
 @export var max_speed_percent : float
-var original_speed : float
 
 func start() -> void:
 	super.start()
 	
 	speed_scale /= duration
 	play(\"default\")
-	
-	if parent.get(\"speed\"): 
-		original_speed = parent.speed
-		parent.speed = parent.speed * max_speed_percent
-		
-func _on_status_timer_timeout() -> void:
-
-	if parent.get(\"speed\"):
-		parent.speed = original_speed
-		
-	super._on_status_timer_timeout()
 
 func reset_status() -> void:
 	super.reset_status()
 	set_frame_and_progress(0, 0)
+
+func get_mutators() -> Array[String]:
+	return [\"speed\"]
+
+func get_mutation(key : String, value, _base_value):
+	match key:
+		\"speed\":
+			return value * max_speed_percent
+		_:
+			return value
 "
 
 [node name="slow_status" type="AnimatedSprite2D" unique_id=1446349289]

@@ -70,6 +70,8 @@ animations = [{
 resource_name = "burn_status"
 script/source = "extends Status
 
+signal deathrattle_finished
+
 @export var damage : float = 1.0
 
 @export var tick_rate : float
@@ -89,23 +91,29 @@ func start() -> void:
 	tick_timer.wait_time = tick_rate
 	tick_timer.timeout.connect(burn)
 	tick_timer.call_deferred(\"start\")
-	
-	if parent.has_signal(\"died\"):
-		parent.died.connect(_on_death)
 
-func _on_death() -> void:
+func _on_death() -> bool:
+	tick_timer.stop()
 	for enemy in area.get_overlapping_bodies():
-		if enemy is Enemy and enemy != parent:
-			var enemy_tags : Array[String] = []
-			for enemy_status in enemy.active_status:
-				enemy_tags.append(enemy_status.tag)
-			if not (enemy_tags.has(tag) or enemy.is_dead):
+		if enemy is Enemy and enemy != status_bus.parent:
+			if not (enemy.status_bus.has_status(self) or enemy.is_dead):
 				DH.attack(enemy, self, status)
-	parent.died.disconnect(_on_death)
-	parent.deathrattle.emit()
-
+	
+	return true
+	
+	
 func burn() -> void:
-	DH.attack(parent, self)
+	DH.attack(status_bus.parent, self)
+
+func get_mutation(key : String, value, _base_value):
+	match key:
+		\"deathrattle\":
+			return _on_death()
+		_:
+			return value
+
+func get_mutators() -> Array[String]:
+	return [\"health\"]
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ubxc"]

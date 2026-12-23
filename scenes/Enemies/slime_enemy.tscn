@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bd08ejt1qhv1w" path="res://assets/Itch Towers/Enemies/spr_normal_slime.png" id="2_u8ovx"]
 [ext_resource type="Texture2D" uid="uid://c4recag2kcw6c" path="res://assets/Pixel Art Animations - Slashes/64x64/Slash 1/color1/sprite-sheet.png" id="3_ceasw"]
 [ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="7_n1b7q"]
+[ext_resource type="Script" uid="uid://djo6ke8q4jd7d" path="res://scripts/classes/status_bus.gd" id="8_fw2iq"]
 [ext_resource type="Texture2D" uid="uid://cb4q2h3l404ed" path="res://assets/GUI_Pack/LifeBars/Round_LBs_4x8.png" id="12_5x8q7"]
 [ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="13_5t381"]
 
@@ -199,11 +200,12 @@ animations = [{
 "speed": 14.0
 }]
 
-[node name="Slime" type="CharacterBody2D" unique_id=1869979890 node_paths=PackedStringArray("attack_sprite", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
+[node name="Slime" type="CharacterBody2D" unique_id=1869979890 node_paths=PackedStringArray("attack_sprite", "status_bus", "base_sprite", "attack_area", "attack_cooldown", "heal_anim", "collider", "health_bar") groups=["enemy"]]
 collision_layer = 2
 script = ExtResource("1_04jo1")
 attack_sprite = NodePath("AttackArea/AttackAnims")
 stats = ExtResource("2_ceasw")
+status_bus = NodePath("StatusBus")
 base_sprite = NodePath("BaseSprite")
 attack_area = NodePath("AttackArea")
 attack_cooldown = NodePath("AttackCooldown")
@@ -259,3 +261,8 @@ metadata/_custom_type_script = "uid://ik158wrlh402"
 [node name="heal" type="AnimatedSprite2D" parent="." unique_id=674252880]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_fw2iq")
+
+[node name="StatusBus" type="Node2D" parent="." unique_id=926643152 node_paths=PackedStringArray("parent")]
+script = ExtResource("8_fw2iq")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://djo6ke8q4jd7d"

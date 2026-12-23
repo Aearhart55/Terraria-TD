@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b77qidesq3lqu" path="res://assets/fox/fox_free.png" id="10_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="12_3v2ag"]
 [ext_resource type="Resource" uid="uid://qr5sph1ee2lr" path="res://data/fireball.tres" id="13_jej6c"]
+[ext_resource type="Script" uid="uid://djo6ke8q4jd7d" path="res://scripts/classes/status_bus.gd" id="14_f1ej7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("4_qlg0r")
@@ -450,12 +451,11 @@ func attack() -> void:
 	get_tree().current_scene.add_child(new_shot)
 "
 
-[node name="Player" type="CharacterBody2D" unique_id=1634747837 node_paths=PackedStringArray("health_bar", "base_sprite", "fox_sprite", "passive_heal_timer", "heal_anim", "attack_component") groups=["ally", "player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1634747837 node_paths=PackedStringArray("status_bus", "health_bar", "base_sprite", "fox_sprite", "passive_heal_timer", "heal_anim", "attack_component") groups=["ally", "player"]]
 collision_layer = 4
 script = ExtResource("1_qhqgy")
 max_health = 10.0
-passive_heal_value = 2.0
-passive_heal_rate = 4.0
+status_bus = NodePath("StatusBus")
 health_bar = NodePath("HealthBar")
 base_sprite = NodePath("AnimatedSprite2D")
 fox_sprite = NodePath("free fox")
@@ -520,3 +520,8 @@ frame_progress = 1.0
 one_shot = true
 script = SubResource("GDScript_jed6l")
 spell = ExtResource("13_jej6c")
+
+[node name="StatusBus" type="Node2D" parent="." unique_id=1077955922 node_paths=PackedStringArray("parent")]
+script = ExtResource("14_f1ej7")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://djo6ke8q4jd7d"

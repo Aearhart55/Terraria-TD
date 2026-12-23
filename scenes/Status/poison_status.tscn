@@ -84,7 +84,10 @@ func start() -> void:
 	tick_timer.call_deferred(\"start\")
 	
 func poision() -> void:
-	DH.direct_attack(parent, damage)
+	DH.direct_attack(status_bus.parent, damage)
+
+func get_mutators() -> Array[String]:
+	return [\"health\"]
 "
 
 [node name="poison_status" type="AnimatedSprite2D" unique_id=1236277999 node_paths=PackedStringArray("tick_timer")]
