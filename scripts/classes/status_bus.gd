@@ -26,10 +26,23 @@ func has_status(new_status : Status) -> bool:
 			return true
 	return false
 
+func has_status_tag(new_status : String) -> bool:
+	for stat in active_status:
+		if new_status == stat.tag:
+			return true
+	return false
+
 func get_status(new_status : Status) -> Status:
 	var status : Status = null
 	for stat in active_status:
 		if new_status.tag == stat.tag:
+			status = stat
+	return status
+	
+func get_status_tag(new_status : String) -> Status:
+	var status : Status = null
+	for stat in active_status:
+		if new_status == stat.tag:
 			status = stat
 	return status
 	

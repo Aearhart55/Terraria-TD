@@ -70,8 +70,6 @@ animations = [{
 resource_name = "burn_status"
 script/source = "extends Status
 
-signal deathrattle_finished
-
 @export var damage : float = 1.0
 
 @export var tick_rate : float

@@ -455,6 +455,8 @@ func attack() -> void:
 collision_layer = 4
 script = ExtResource("1_qhqgy")
 max_health = 10.0
+base_passive_heal_value = 1.0
+passive_heal_rate = 4.0
 status_bus = NodePath("StatusBus")
 health_bar = NodePath("HealthBar")
 base_sprite = NodePath("AnimatedSprite2D")

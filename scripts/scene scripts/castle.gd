@@ -39,7 +39,7 @@ func _ready() -> void:
 	
 func take_damage(dmg : float) -> float:
 	if immune:
-		return 0.0
+		return dmg
 		
 	var adjusted_dmg : float = status_bus.get_mutation("take_damage", dmg)
 	health -= adjusted_dmg
@@ -57,15 +57,18 @@ func death() -> void:
 	Signals.level_lost.emit()
 
 func heal(hp : float) -> void:
-	if health + hp >= max_health:
+	var adjusted_hp : float = status_bus.get_mutation("heal", hp)
+	
+	if health + adjusted_hp >= max_health:
 		healed.emit(max_health - health)
 		health = max_health
 		passive_heal_timer.stop()
 	else:
-		healed.emit(hp)
-		health += hp
+		health += adjusted_hp
+		healed.emit(adjusted_hp)
 	
-	heal_anim.play("default")
+	if not heal_anim.is_playing():
+		heal_anim.play("default")
 
 func update_stats() -> void:
 	health = status_bus.get_mutation("health", health)

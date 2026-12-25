@@ -114,14 +114,17 @@ func death() -> void:
 	status_bus.do_deathrattle()
 
 func heal(hp : float) -> void:
-	if health + hp >= stats.max_health:
+	var adjusted_hp : float = status_bus.get_mutation("heal", hp)
+	
+	if health + adjusted_hp >= stats.max_health:
 		healed.emit(stats.max_health - health)
 		health = stats.max_health
 	else:
-		healed.emit(hp)
-		health += hp
+		health += adjusted_hp
+		healed.emit(adjusted_hp)
 	
-	heal_anim.play("default")
+	if not heal_anim.is_playing():
+		heal_anim.play("default")
 
 func check_direction() -> void:
 	if flip_timer.is_stopped():
