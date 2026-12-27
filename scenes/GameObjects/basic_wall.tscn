@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://dnpgqrkfj7gyn"]
+
+[ext_resource type="Script" uid="uid://5v2gdn8adi72" path="res://scripts/scene scripts/basic_wall.gd" id="1_agku0"]
+[ext_resource type="Texture2D" uid="uid://63w8k6of15m8" path="res://assets/base_wall.png" id="2_hsmc1"]
+[ext_resource type="Texture2D" uid="uid://cb4q2h3l404ed" path="res://assets/GUI_Pack/LifeBars/Round_LBs_4x8.png" id="3_hsmc1"]
+[ext_resource type="Script" uid="uid://ik158wrlh402" path="res://scripts/components/health_bar.gd" id="4_cfof1"]
+[ext_resource type="FontFile" uid="uid://cwi14pqrh43uo" path="res://assets/monogram.ttf" id="5_sbeof"]
+[ext_resource type="Texture2D" uid="uid://cpikmeb2hasna" path="res://assets/PixelStatusFX/02_Buff_Overlays/regen_loop_32x48_32x48_12f.png" id="6_m13wa"]
+[ext_resource type="Script" uid="uid://djo6ke8q4jd7d" path="res://scripts/classes/status_bus.gd" id="7_e6f6s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i72us"]
+size = Vector2(16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m13wa"]
+atlas = ExtResource("2_hsmc1")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acb76"]
+atlas = ExtResource("2_hsmc1")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agku0"]
+atlas = ExtResource("2_hsmc1")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jed6l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m13wa")
+}],
+"loop": 0,
+"name": &"active",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acb76")
+}],
+"loop": 0,
+"name": &"base",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agku0")
+}],
+"loop": 0,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"purchase",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pkwf"]
+atlas = ExtResource("3_hsmc1")
+region = Rect2(16, 75, 12, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha01g"]
+atlas = ExtResource("3_hsmc1")
+region = Rect2(0, 194, 12, 6)
+
+[sub_resource type="GDScript" id="GDScript_agku0"]
+resource_name = "purchase_wall"
+script/source = "extends InteractionArea
+
+@export var wall : StaticBody2D
+
+func interaction() -> void:
+	wall.bought()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jed6l"]
+size = Vector2(16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbl1g"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(0, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uplxu"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(32, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feow2"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(64, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd3ve"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(96, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rrw6"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(128, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7vj"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(160, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eluul"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(192, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lk0tx"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(224, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeici"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(256, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xsjg"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(288, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlum5"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(320, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpqee"]
+atlas = ExtResource("6_m13wa")
+region = Rect2(352, 0, 32, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w8rye"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbl1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uplxu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_feow2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd3ve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rrw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7vj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eluul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lk0tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeici")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xsjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlum5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpqee")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="base_wall" type="StaticBody2D" unique_id=1916610260 node_paths=PackedStringArray("health_bar", "sprite", "heal_anim", "passive_heal_timer", "status_bus", "collider", "interaction_area") groups=["ally"]]
+collision_layer = 37
+collision_mask = 4
+script = ExtResource("1_agku0")
+health_bar = NodePath("HealthBar")
+sprite = NodePath("AnimatedSprite2D")
+heal_anim = NodePath("heal")
+passive_heal_timer = NodePath("PassiveHealTimer")
+base_passive_heal_value = 2.0
+passive_heal_rate = 3.0
+status_bus = NodePath("StatusBus")
+collider = NodePath("CollisionShape2D")
+interaction_area = NodePath("InteractionArea")
+cost = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=109020498]
+shape = SubResource("RectangleShape2D_i72us")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2014757988]
+sprite_frames = SubResource("SpriteFrames_jed6l")
+animation = &"active"
+autoplay = "base"
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1138265794]
+visible = false
+z_as_relative = false
+offset_left = -12.0
+offset_top = 21.0
+offset_right = 12.0
+offset_bottom = 25.0
+value = 50.0
+nine_patch_stretch = true
+stretch_margin_left = 1
+stretch_margin_top = 1
+stretch_margin_right = 1
+stretch_margin_bottom = 1
+texture_under = SubResource("AtlasTexture_7pkwf")
+texture_progress = SubResource("AtlasTexture_ha01g")
+script = ExtResource("4_cfof1")
+visibility_time = 0.75
+always_show = true
+metadata/_custom_type_script = "uid://ik158wrlh402"
+
+[node name="PassiveHealTimer" type="Timer" parent="." unique_id=1683722632]
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=676200295 node_paths=PackedStringArray("wall", "connected_nodes")]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = SubResource("GDScript_agku0")
+wall = NodePath("..")
+connected_nodes = [NodePath("../PurchaseLabel")]
+metadata/_custom_type_script = "uid://da0ijlksdjx8w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=429417223]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_jed6l")
+debug_color = Color(0.5997561, 0.3950797, 0.9479503, 0.41960785)
+
+[node name="PurchaseLabel" type="Label" parent="." unique_id=244277347]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 23.0
+offset_right = 20.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_sbeof")
+theme_override_font_sizes/font_size = 14
+text = "$25
+Build"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="heal" type="AnimatedSprite2D" parent="." unique_id=1309116746]
+sprite_frames = SubResource("SpriteFrames_w8rye")
+frame = 12
+frame_progress = 1.0
+
+[node name="StatusBus" type="Node2D" parent="." unique_id=1225820099 node_paths=PackedStringArray("parent")]
+script = ExtResource("7_e6f6s")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://djo6ke8q4jd7d"

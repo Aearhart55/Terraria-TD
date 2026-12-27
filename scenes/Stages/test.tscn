@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://b8n166s2fxi2h" path="res://scripts/classes/level.gd" id="11_71vpb"]
 [ext_resource type="Script" uid="uid://ceyisnjb5psej" path="res://scripts/classes/wave.gd" id="12_rix46"]
 [ext_resource type="SpriteFrames" uid="uid://cr71kqt42chll" path="res://assets/portal_anim.tres" id="13_ovt7p"]
-[ext_resource type="PackedScene" uid="uid://crq4wn73eakbi" path="res://scenes/castle.tscn" id="14_remrx"]
+[ext_resource type="PackedScene" uid="uid://crq4wn73eakbi" path="res://scenes/GameObjects/castle.tscn" id="14_remrx"]
 [ext_resource type="PackedScene" uid="uid://b1jar8vyybc7a" path="res://scenes/UI/UI.tscn" id="15_0qdlq"]
 [ext_resource type="Script" uid="uid://bf5xy62vs14q" path="res://scripts/tools/spawn_turret.gd" id="16_d6pxo"]
 
